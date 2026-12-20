@@ -1,6 +1,8 @@
--- author : John Faturoti (https://www.linkedin.com/in/john-faturoti/)
--- date   : 9/24/2021
--- desc   : obtain possible size to resize datafile(s) - sql commands for resize will be generated.
+-- desc   : report how far each datafile can shrink, and generate the RESIZE commands.
+-- source : adapted from Tom Kyte's well-known "maxshrink" script (asktom.oracle.com).
+-- notes  : review every generated command before running it. A RESIZE below the high-water
+--          mark fails with ORA-03297, which is safe but means the estimate was stale.
+-- updated: 9/24/2021 by John Faturoti
 
 set verify off
 set pagesize 1000
